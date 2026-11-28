@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+eval/out/
+# copied from node_modules by scripts/copy-wasm.mjs
+public/wasm/
+# raw test photos may contain faces of consenting friends: never commit them
+eval/images-raw/
