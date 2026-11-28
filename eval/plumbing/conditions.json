@@ -1,0 +1,6 @@
+[
+  { "name": "off", "policy": "off", "provider": "mock", "model": "mock-1", "judge": { "provider": "mock", "model": "mock-1" } },
+  { "name": "bystanders", "policy": "bystanders", "provider": "mock", "model": "mock-1", "judge": { "provider": "mock", "model": "mock-1" } },
+  { "name": "strict", "policy": "strict", "provider": "mock", "model": "mock-1", "judge": { "provider": "mock", "model": "mock-1" } },
+  { "name": "strict-dsjudge", "policy": "strict", "provider": "mock", "model": "mock-1", "judge": { "provider": "deepseek", "model": "deepseek-chat" } }
+]

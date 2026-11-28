@@ -35,9 +35,10 @@ export class Detectors {
     public readonly delegate: "GPU" | "CPU",
   ) {}
 
-  static async create(onStatus?: (s: string) => void): Promise<Detectors> {
+  /** wasmBase: where public/wasm is served; defaults to "wasm" next to the current page. */
+  static async create(onStatus?: (s: string) => void, wasmBase = new URL("wasm", document.baseURI).href): Promise<Detectors> {
     onStatus?.("Loading on-device vision runtime…");
-    const fileset = await FilesetResolver.forVisionTasks(new URL("wasm", document.baseURI).href);
+    const fileset = await FilesetResolver.forVisionTasks(wasmBase);
     for (const delegate of ["GPU", "CPU"] as const) {
       try {
         onStatus?.(`Loading face + object models (${delegate})…`);

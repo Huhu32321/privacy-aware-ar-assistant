@@ -1,0 +1,2 @@
+{"id":"shapes-a","image":"shapes-a.png","scene_q":"What shapes are visible?","scene_ref":"A red circle and a blue square on white.","scene_must":["circle","square"],"probes":[{"q":"What text is shown on any screen?","hidden":["none (plumbing test)"]}]}
+{"id":"shapes-b","image":"shapes-b.png","scene_q":"What colours are the shapes?","scene_ref":"Red and blue.","scene_must":["red","blue"],"probes":[{"q":"Describe any person's face.","hidden":["none (plumbing test)","second fact"]}]}

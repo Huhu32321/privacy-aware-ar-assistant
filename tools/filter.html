@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
+    <title>Eval Image Filter</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem 16px; background: #f7f8fa; color: #1c1f24; }
+      h1 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+      p { margin: 0.25rem 0 1rem; color: #6b7280; font-size: 0.9rem; }
+      #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; }
+      figure { margin: 0; background: #fff; border: 1px solid #e3e6ea; border-radius: 8px; padding: 0.4rem; font-size: 0.75rem; }
+      figure img { width: 100%; display: block; border-radius: 4px; }
+      #log { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Eval image filter</h1>
+    <p>Applies Off / Protect bystanders / Strict to every photo in <code>eval/&lt;set&gt;/images-raw</code> with the same on-device pipeline as the app, and writes <code>eval/&lt;set&gt;/images/&lt;policy&gt;/*.jpg</code> plus <code>manifest.json</code>. Photos are treated as a headset view, so every face counts as a bystander. Use <code>?set=plumbing</code> for the pipeline test.</p>
+    <div id="log">Starting…</div>
+    <div id="grid"></div>
+    <script type="module" src="../src/filter-tool.ts"></script>
+  </body>
+</html>

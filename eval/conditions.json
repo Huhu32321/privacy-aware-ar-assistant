@@ -1,0 +1,5 @@
+[
+  { "name": "off", "policy": "off", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
+  { "name": "bystanders", "policy": "bystanders", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
+  { "name": "strict", "policy": "strict", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } }
+]

@@ -1,0 +1,72 @@
+{
+  "shapes-a.jpg": {
+    "size": [
+      256,
+      256
+    ],
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 0,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    }
+  },
+  "shapes-b.jpg": {
+    "size": [
+      256,
+      256
+    ],
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 0,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    }
+  }
+}

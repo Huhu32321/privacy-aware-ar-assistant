@@ -8,3 +8,8 @@ eval/out/
 public/wasm/
 # raw test photos may contain faces of consenting friends: never commit them
 eval/images-raw/
+eval/**/out/
+# "off" = unfiltered photos
+eval/images/off/
+# real-run recordings hold the model's descriptions of people in the photos; keep local
+eval/recordings/

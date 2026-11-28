@@ -10,6 +10,7 @@ import {
   type Category, type Facing, type PolicyName, type Region,
 } from "./policy.ts";
 import { renderRedacted, toJpeg } from "./redact.ts";
+import { SYSTEM } from "./prompt.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -17,9 +18,6 @@ const MAX_SIDE = Number(params.get("res") ?? 640); // processing resolution (lon
 const DETECT_EVERY = Math.max(1, Number(params.get("every") ?? 1)); // run detection every N frames
 const COLORS: Record<Category, string> = { self_face: "#3fb68b", bystander_face: "#f0a030", screen: "#d0454c" };
 
-const SYSTEM =
-  "You are the assistant in an always-on AR headset. You see one camera frame and a question. " +
-  "Some regions of the frame may have been blurred or covered on-device for privacy. Answer in at most two short sentences.";
 
 const mode = getMode();
 const transport = transportFor(mode);
