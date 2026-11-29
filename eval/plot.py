@@ -25,6 +25,8 @@ if not pts:
 
 COLORS = {"off": "#d0454c", "bystanders": "#f0a030", "strict": "#3fb68b"}
 LABELS = {"off": "Off", "bystanders": "Protect bystanders", "strict": "Strict"}
+# label offsets (points): bystanders and strict sit close together, so one goes above and one below
+OFFSETS = {"off": (-10, 10), "bystanders": (10, 8), "strict": (10, -14)}
 
 fig, ax = plt.subplots(figsize=(5.6, 4.4), dpi=150)
 for name, lk, ut in pts:
@@ -33,7 +35,8 @@ for name, lk, ut in pts:
     yerr = [[y - float(ut["min"])], [float(ut["max"]) - y]]
     color = COLORS.get(name, "#3b6fd8")
     ax.errorbar(x, y, xerr=xerr, yerr=yerr, fmt="o", ms=9, color=color, ecolor=color, capsize=4, lw=1.2)
-    ax.annotate(LABELS.get(name, name), (x, y), textcoords="offset points", xytext=(9, 7), fontsize=9)
+    ax.annotate(LABELS.get(name, name), (x, y), textcoords="offset points", xytext=OFFSETS.get(name, (9, 7)), fontsize=9,
+                ha="right" if OFFSETS.get(name, (9, 7))[0] < 0 else "left")
 
 ax.set_xlim(-0.03, 1.03)
 ax.set_ylim(-0.03, 1.08)
