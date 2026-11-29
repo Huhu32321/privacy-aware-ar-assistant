@@ -12,6 +12,7 @@ import {
 import { renderRedacted, toJpeg } from "./redact.ts";
 import { SYSTEM } from "./prompt.ts";
 import { arSupported, startAR, type ArSession } from "./xr.ts";
+import { LayoutEngine, MotionMeter, WALKING, normalise, shorten, type Layout } from "./layout.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -274,7 +275,124 @@ function drawView() {
     ctx.fillText(label, r.box.x + 5, r.box.y - 5);
   }
   ctx.setLineDash([]);
+  if (adaptiveOn()) {
+    // gaze marker
+    const g = gazePoint();
+    const gx = g.x * work.width, gy = g.y * work.height, r = Math.max(8, work.width / 60);
+    ctx.strokeStyle = "rgb(255 255 255 / 0.9)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(gx, gy, r, 0, Math.PI * 2);
+    ctx.moveTo(gx - r * 1.6, gy);
+    ctx.lineTo(gx - r * 0.6, gy);
+    ctx.moveTo(gx + r * 0.6, gy);
+    ctx.lineTo(gx + r * 1.6, gy);
+    ctx.stroke();
+  }
 }
+
+// ---------- adaptive layout ----------
+const engine = new LayoutEngine();
+const meter = new MotionMeter();
+let accelMotion = 0;
+let pointerGaze = { x: 0.5, y: 0.5 };
+let layout: Layout | null = null;
+let lastAnswer: { q: string; text: string } | null = null;
+let expanded = false;
+const adaptiveOn = () => $<HTMLInputElement>("adaptive").checked;
+const gazePoint = () => ($<HTMLSelectElement>("gaze").value === "pointer" && !xr ? pointerGaze : { x: 0.5, y: 0.5 });
+
+// Phone / headset: device acceleration as a walking signal (deviation of |a| from gravity, smoothed).
+addEventListener("devicemotion", (e) => {
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null || a.y == null || a.z == null) return;
+  const dev = Math.abs(Math.hypot(a.x, a.y, a.z) - 9.81);
+  accelMotion = 0.9 * accelMotion + 0.1 * Math.min(1, dev / 2.5);
+});
+
+/** The canvas is letterboxed (object-fit: contain): where the frame actually is inside its box. */
+function contentRect(container: DOMRect) {
+  const a = work.width / Math.max(1, work.height), A = container.width / Math.max(1, container.height);
+  const w = A > a ? container.height * a : container.width, h = A > a ? container.height : container.width / a;
+  return { x: (container.width - w) / 2, y: (container.height - h) / 2, w, h };
+}
+view.addEventListener("mousemove", (e) => {
+  const r = view.getBoundingClientRect(), c = contentRect(r);
+  pointerGaze = {
+    x: Math.min(1, Math.max(0, (e.clientX - r.left - c.x) / c.w)),
+    y: Math.min(1, Math.max(0, (e.clientY - r.top - c.y) / c.h)),
+  };
+});
+
+function updateLayout() {
+  const ans = $("answer");
+  const why = $("layoutWhy");
+  if (!adaptiveOn() || !lastDet || !work.width) {
+    if (layout || ans.classList.contains("adaptive")) {
+      ans.classList.remove("adaptive", "glance");
+      ans.style.cssText = "";
+      why.textContent = "";
+      layout = null;
+      renderAnswerText();
+    }
+    return;
+  }
+  // Frame motion means wearer motion only for an outward camera (phone back / headset); a desk
+  // webcam sees other people moving instead. Device acceleration counts wherever it exists.
+  const egoCamera = !!xr || (facing === "environment" && source instanceof HTMLVideoElement);
+  const frameMotion = egoCamera ? meter.update(work) : 0;
+  const motion = $<HTMLInputElement>("walk").checked ? 1 : Math.max(frameMotion, accelMotion);
+  const W = work.width, H = work.height;
+  const people = lastDet.objects.filter((o) => o.label === "person");
+  layout = engine.update({
+    faces: lastDet.faces.map((f) => normalise(f.box, W, H)),
+    people: people.map((o) => normalise(o.box, W, H)),
+    motion,
+    gaze: gazePoint(),
+  });
+  const box = xr ? new DOMRect(0, 0, innerWidth, innerHeight) : ans.parentElement!.getBoundingClientRect();
+  const c = contentRect(box);
+  const r = layout.rect;
+  const nPeople = Math.max(lastDet.faces.length, people.length);
+  ans.classList.add("adaptive");
+  ans.classList.toggle("glance", layout.lod === "glance" && !expanded);
+  Object.assign(ans.style, {
+    position: xr ? "fixed" : "absolute",
+    left: `${c.x + r.x * c.w}px`,
+    top: `${c.y + r.y * c.h}px`,
+    width: `${r.w * c.w}px`,
+    maxHeight: expanded ? "60%" : "45%",
+  });
+  // the slot size is an estimate: keep the real panel (height follows its text) inside the frame
+  const bottom = c.y + c.h - 6;
+  const top = c.y + r.y * c.h;
+  if (top + ans.offsetHeight > bottom) ans.style.top = `${Math.max(c.y + 6, bottom - ans.offsetHeight)}px`;
+  why.innerHTML =
+    `Context: <b>${nPeople}</b> ${nPeople === 1 ? "person" : "people"} · motion <b>${motion.toFixed(2)}</b>` +
+    `${motion >= WALKING ? " (walking)" : ""} → <b>${layout.lod}</b> · ${layout.reasons.join("; ")}`;
+  renderAnswerText();
+}
+
+function renderAnswerText() {
+  const a = document.querySelector<HTMLElement>("#answer .a");
+  if (!a || !lastAnswer) return;
+  const lod = layout && !expanded ? layout.lod : "full";
+  const short = shorten(lastAnswer.text, lod);
+  if (a.textContent !== short) a.textContent = short;
+  let more = document.querySelector<HTMLElement>("#answer .more");
+  const cut = short !== lastAnswer.text;
+  if (cut && !more) {
+    more = document.createElement("div");
+    more.className = "more";
+    more.textContent = "tap for the full answer";
+    $("answer").append(more);
+  } else if (!cut && more) more.remove();
+}
+$("answer").addEventListener("click", () => {
+  if (!lastAnswer) return;
+  expanded = !expanded;
+  updateLayout();
+});
 
 // stats
 let frames = 0, detections = 0, detMsSum = 0, lastStat = performance.now(), fps = 0, detFps = 0, detMs = 0;
@@ -303,6 +421,7 @@ function step() {
   }
   redactions = selectRedactions(regions, enabled);
   drawView();
+  updateLayout();
   coverage = renderRedacted(work, out, redactions);
   frames++;
 
@@ -341,6 +460,7 @@ async function ask(question: string) {
   ans.className = "answer";
   ans.hidden = false;
   ans.innerHTML = `<div class="q"></div><div class="a">Thinking…</div>`;
+  lastAnswer = null;
   ans.querySelector(".q")!.textContent = question;
   $<HTMLButtonElement>("send").disabled = true;
 
@@ -348,6 +468,9 @@ async function ask(question: string) {
 
   ans.classList.toggle("error", !!r.error);
   ans.querySelector(".a")!.textContent = r.error ? `⚠ ${r.error.message}` : r.text;
+  lastAnswer = r.error ? null : { q: question, text: r.text };
+  expanded = false;
+  if (!r.error) renderAnswerText();
   $<HTMLButtonElement>("send").disabled = false;
   document.querySelectorAll<HTMLButtonElement>("#chips button").forEach((b) => (b.disabled = false));
   busy = false;

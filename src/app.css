@@ -68,3 +68,13 @@ html.demo .bar { font-size: 0.9rem; }
 .xr-overlay .answer { position: fixed; left: 12px; right: 12px; bottom: 150px; max-height: 35%; }
 .xr-dock { position: absolute; left: 0; right: 0; bottom: 0; }
 .xr-dock .dock { position: static; background: rgb(25 28 33 / 0.85); color: var(--text); }
+
+/* ---------- adaptive layout (branch adaptive-layout) ---------- */
+.adapt-controls { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; }
+.adapt-controls select { width: auto; padding: 0.3rem 0.5rem; font-size: 0.85rem; }
+.layout-why { margin: 0; font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+.layout-why b { color: var(--text); }
+.answer.adaptive { right: auto; bottom: auto; transition: left 0.35s ease, top 0.35s ease, width 0.35s ease; overflow: hidden; cursor: pointer; }
+.answer.adaptive.glance { font-size: 0.95rem; padding: 0.45rem 0.7rem; }
+.answer.adaptive.glance .q { display: none; }
+.answer .more { color: #b9c3d3; font-size: 0.72rem; margin-top: 0.2rem; }

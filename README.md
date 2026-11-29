@@ -70,6 +70,24 @@ Detection runs at 42–51 fps (face + object every frame, GPU, 640×360) on the 
 | `tools/` | batch filter page for eval photos, sample-scene builder, hand-check sheet |
 | `core/` | shared LLM adapter, key proxy, record/replay, eval runner |
 
+## Adaptive layout (branch `adaptive-layout`)
+
+This branch adds a context-aware answer panel. Each frame, the page reads three signals and picks how much of the answer to show and where to put it, by minimising a weighted cost over eight candidate slots (an optimisation-based approach in the spirit of Lindlbauer, Feit & Hilliges, UIST 2019, at toy scale). The line under the wearer's view explains each decision.
+
+| Signal | Source |
+|---|---|
+| People in view | face and person detections already computed for the privacy filter |
+| Wearer motion | frame-to-frame change for an outward camera (phone / headset), device acceleration where available, or the *Simulate walking* switch |
+| Gaze | head gaze (view centre); on desktop the mouse pointer can stand in. No eye tracking. |
+
+| Decision | Rule |
+|---|---|
+| Level of detail | walking → *glance* (a few words); someone in view → *brief* (first sentence); alone and still → *full*. Tap the panel for the full answer. |
+| Placement cost | covering a face (6) · covering a body (1.5) · covering the gaze point (4) · distance from gaze (1) · inside the walking path while moving (5) |
+| Stability | a new slot must beat the current one by 0.35 and the panel stays at least 1.2 s |
+
+Weights and thresholds are hand-set defaults, not fitted or evaluated with users. The code is `src/layout.ts` (pure functions) and `updateLayout()` in `src/main.ts`.
+
 ## Limits and next questions
 
 - **Multi-user negotiation.** This is a single-user prototype: the wearer's settings decide for everyone in view. When the wearer and a bystander want different things (the wearer needs to read a shared screen, the bystander does not want to be captured), who should decide, and how can the assistant negotiate without asking the bystander every time?
@@ -82,4 +100,5 @@ Detection runs at 42–51 fps (face + object every frame, GPU, 640×360) on the 
 - Photos: [COCO 2017](https://cocodataset.org) val set (Lin et al., 2014), Flickr photographers credited in [`eval/IMAGES.md`](eval/IMAGES.md); CC BY / CC BY-SA 2.0. Filtered versions of CC BY-SA photos are shared under the same licence.
 - [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe) face and object detectors (Apache 2.0).
 - Rajaram, Peralta, Johnson, Nebeling. *Exploring the Design Space of Privacy-Driven Adaptation Techniques for Future Augmented Reality Interfaces.* CHI 2025.
+- Lindlbauer, Feit, Hilliges. *Context-Aware Online Adaptation of Mixed Reality Interfaces.* UIST 2019.
 - Rajaram, Chen, Nebeling. *Privacy Equilibrium: Balancing Privacy Needs in Dynamic Multi-User Augmented Reality Scenarios.* UIST 2025.

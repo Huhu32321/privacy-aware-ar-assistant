@@ -21,6 +21,14 @@
       <input id="file" type="file" accept="image/*" hidden />
       <div class="seg" id="policy" role="radiogroup" aria-label="Privacy policy"></div>
       <label class="check"><input type="checkbox" id="adapt" checked /> Auto-protect when bystanders appear</label>
+      <span class="adapt-controls">
+        <label class="check"><input type="checkbox" id="adaptive" checked /> Adaptive layout</label>
+        <label class="check"><input type="checkbox" id="walk" /> Simulate walking</label>
+        <select id="gaze" class="uk-input" aria-label="Gaze source">
+          <option value="head">Gaze: head (view centre)</option>
+          <option value="pointer">Gaze: mouse pointer</option>
+        </select>
+      </span>
       <button id="enterAR" class="uk-btn" type="button" hidden>Enter AR</button>
     </header>
 
@@ -46,6 +54,7 @@
           <div id="cats" class="cats"></div>
           <button id="clearMe" class="uk-btn secondary small" type="button" hidden>Reset "me"</button>
         </div>
+        <p id="layoutWhy" class="layout-why"></p>
         <p id="credit" class="credit" hidden></p>
       </section>
 
