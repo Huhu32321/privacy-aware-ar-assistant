@@ -21,7 +21,17 @@
       <input id="file" type="file" accept="image/*" hidden />
       <div class="seg" id="policy" role="radiogroup" aria-label="Privacy policy"></div>
       <label class="check"><input type="checkbox" id="adapt" checked /> Auto-protect when bystanders appear</label>
+      <button id="enterAR" class="uk-btn" type="button" hidden>Enter AR</button>
     </header>
+
+    <!-- WebXR DOM overlay: the controls below are moved in here while an immersive-ar session runs -->
+    <div id="xrOverlay" class="xr-overlay" hidden>
+      <div class="xr-top"><div id="xrPolicySlot"></div><button id="xrExit" class="uk-btn secondary small" type="button">Exit AR</button></div>
+      <figure class="xr-sees"><canvas id="xrOut"></canvas><figcaption>What the AI will see</figcaption></figure>
+      <div id="xrNote" class="xr-note" hidden></div>
+      <div id="xrAnswerSlot"></div>
+      <div id="xrDockSlot" class="xr-dock"></div>
+    </div>
 
     <main class="stage">
       <section class="pane">

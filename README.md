@@ -44,6 +44,7 @@ npm run dev              # terminal 2: http://localhost:5174
 ```
 
 - Locally the page uses the camera (front: the largest face is you, click a face to re-mark; back/headset: every face is a bystander) or an image file, and answers come live from the model.
+- **AR on a phone or headset**: an *Enter AR* button appears where WebXR `immersive-ar` is available. Frames come from WebXR Raw Camera Access (Android Chrome) or, failing that, from the camera while the session runs; if the browser offers neither, the page says so and sends nothing. The answer, the policy switch and a thumbnail of what the AI sees float over the real world (DOM overlay). To use the local proxy from an Android phone or Quest over USB: `adb reverse tcp:5174 tcp:5174 && adb reverse tcp:8787 tcp:8787`, then open `http://localhost:5174` on the device.
 - `?mode=replay` uses the sample scenes and recorded answers, as on the online demo. `&demo=1` is the screen-recording layout.
 - Eval: `npm run eval` (needs `eval/images/off`, rebuilt from COCO with `tools/filter.html`; see [`eval/IMAGES.md`](eval/IMAGES.md)).
 
@@ -74,7 +75,7 @@ Detection runs at 42–51 fps (face + object every frame, GPU, 640×360) on the 
 - **Multi-user negotiation.** This is a single-user prototype: the wearer's settings decide for everyone in view. When the wearer and a bystander want different things (the wearer needs to read a shared screen, the bystander does not want to be captured), who should decide, and how can the assistant negotiate without asking the bystander every time?
 - **Beyond boxes.** Reflections, partial faces and text on paper slip past object detectors. Can the model's own answer be checked on-device for leaked details before it is shown or logged?
 - **Utility-aware redaction.** Strict hides the laptop even when the question is about the cat on it. Can the question decide which regions are safe to hide?
-- **Headset capture.** WebXR camera access on headsets is limited; testing on head-worn video and with real bystanders (with consent) is the obvious next step.
+- **Headset capture.** Camera pixels in WebXR depend on the browser (Raw Camera Access is Android Chrome only). The AR mode is written for both paths but the eval uses still photos; testing on head-worn video and with real bystanders (with consent) is the obvious next step.
 
 ## Credits
 

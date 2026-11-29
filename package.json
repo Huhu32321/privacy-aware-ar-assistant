@@ -22,6 +22,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
+    "@types/webxr": "^0.5.22",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"

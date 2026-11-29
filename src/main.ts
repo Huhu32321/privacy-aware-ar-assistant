@@ -11,6 +11,7 @@ import {
 } from "./policy.ts";
 import { renderRedacted, toJpeg } from "./redact.ts";
 import { SYSTEM } from "./prompt.ts";
+import { arSupported, startAR, type ArSession } from "./xr.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -34,7 +35,9 @@ let redactions: Region[] = [];
 let lastDet: DetectResult | null = null;
 let coverage = 0;
 let detectors: Detectors | null = null;
-let source: HTMLVideoElement | HTMLImageElement | "synthetic" | null = null;
+let source: HTMLVideoElement | HTMLImageElement | "synthetic" | "xr" | null = null;
+let xr: ArSession | null = null;
+let xrHasFrame = false;
 let stream: MediaStream | null = null;
 const adapter = new BystanderAdapter();
 
@@ -229,6 +232,7 @@ view.addEventListener("click", (e) => {
 // ---------- frame loop ----------
 function drawSource(): boolean {
   let w: number, h: number;
+  if (source === "xr") return xrHasFrame; // xr.ts already wrote the camera frame into `work`
   if (source === "synthetic") (w = 1280), (h = 720);
   else if (source instanceof HTMLVideoElement) {
     if (source.readyState < 2) return false;
@@ -278,6 +282,10 @@ let frameNo = 0;
 
 function tick() {
   requestAnimationFrame(tick);
+  if (!xr) step();
+}
+
+function step() {
   if (!detectors || !drawSource()) return;
   frameNo++;
   if (frameNo % DETECT_EVERY === 0) {
@@ -397,6 +405,91 @@ if (SR) {
     rec.start();
   };
 }
+
+// ---------- WebXR (phone / headset) ----------
+const moved: { el: HTMLElement; parent: Node; next: Node | null }[] = [];
+function moveInto(el: HTMLElement, slot: HTMLElement) {
+  moved.push({ el, parent: el.parentNode!, next: el.nextSibling });
+  slot.append(el);
+}
+function xrNote(text: string) {
+  const n = $("xrNote");
+  n.textContent = text;
+  n.hidden = !text;
+}
+async function enterAR() {
+  stopCamera();
+  leaveSample();
+  facing = "environment"; // the wearer is behind the camera: every face is a bystander
+  markedMe = null;
+  updateFacingNote();
+  const overlay = $("xrOverlay");
+  overlay.hidden = false;
+  moveInto(seg, $("xrPolicySlot"));
+  moveInto($("banner"), $("xrAnswerSlot"));
+  moveInto($("answer"), $("xrAnswerSlot"));
+  moveInto(document.querySelector<HTMLElement>(".dock")!, $("xrDockSlot"));
+  const xrOut = $<HTMLCanvasElement>("xrOut");
+  try {
+    xr = await startAR({
+      overlay,
+      work,
+      maxSide: MAX_SIDE,
+      readEvery: 3,
+      onFrame(fresh) {
+        if (fresh) xrHasFrame = true;
+        if (xr?.path === "none" && source === "xr") tryMediaInAR();
+        step();
+        if (xrOut.width !== out.width || xrOut.height !== out.height) (xrOut.width = out.width), (xrOut.height = out.height);
+        if (out.width) xrOut.getContext("2d")!.drawImage(out, 0, 0);
+      },
+      onEnd: exitARCleanup,
+    });
+  } catch (e) {
+    exitARCleanup();
+    status(`Could not start AR: ${(e as Error).message}`);
+    return;
+  }
+  source = "xr";
+  xrHasFrame = false;
+  xrNote(xr.path === "raw" ? "" : "Looking for camera access…");
+  if (xr.path === "none") tryMediaInAR();
+}
+let triedMedia = false;
+async function tryMediaInAR() {
+  if (triedMedia) return;
+  triedMedia = true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const v = document.createElement("video");
+    v.muted = true;
+    v.playsInline = true;
+    v.srcObject = stream;
+    await v.play();
+    source = v;
+    xr?.setPath("media");
+    xrNote("");
+  } catch {
+    xrNote("This browser does not give camera pixels to web pages in AR, so nothing can be filtered or sent. Exit AR to use the camera view.");
+  }
+}
+function exitARCleanup() {
+  xr = null;
+  triedMedia = false;
+  stopCamera();
+  for (const m of moved.reverse()) m.parent.insertBefore(m.el, m.next);
+  moved.length = 0;
+  $("xrOverlay").hidden = true;
+  xrNote("");
+  if (source === "xr" || source instanceof HTMLVideoElement) {
+    source = null;
+    $<HTMLSelectElement>("source").value = "environment";
+    useCamera("environment");
+  }
+}
+$("enterAR").onclick = () => void enterAR();
+$("xrExit").onclick = () => void xr?.end();
+arSupported().then((ok) => ($("enterAR").hidden = !ok));
 
 // ---------- start ----------
 (async () => {

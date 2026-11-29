@@ -54,3 +54,17 @@ html.demo .bar { font-size: 0.9rem; }
 /* the ask dock sits at the bottom, so the core mode badge goes top-right, under the header */
 .uk-mode { bottom: auto; top: 64px; }
 @media (max-width: 860px) { .uk-mode { position: static; align-items: flex-start; padding: 0.5rem 16px 0; } }
+
+/* ---------- WebXR overlay ---------- */
+.xr-overlay { position: fixed; inset: 0; pointer-events: none; color: #fff; font-size: 16px; }
+.xr-overlay > *, .xr-overlay button, .xr-overlay input, .xr-overlay .dock { pointer-events: auto; }
+.xr-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 0.5rem; }
+.xr-top .seg button { padding: 0.5rem 0.8rem; }
+.xr-sees { position: absolute; top: 64px; right: 12px; width: 34vw; max-width: 260px; margin: 0; }
+.xr-sees canvas { width: 100%; border-radius: 8px; border: 2px solid rgb(255 255 255 / 0.7); display: block; background: #000; }
+.xr-sees figcaption { font-size: 0.7rem; text-align: center; text-shadow: 0 1px 2px #000; }
+.xr-note { position: absolute; top: 64px; left: 12px; right: calc(34vw + 24px); background: rgb(150 40 10 / 0.88); padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.85rem; }
+.xr-overlay .banner { top: auto; bottom: 46%; }
+.xr-overlay .answer { position: fixed; left: 12px; right: 12px; bottom: 150px; max-height: 35%; }
+.xr-dock { position: absolute; left: 0; right: 0; bottom: 0; }
+.xr-dock .dock { position: static; background: rgb(25 28 33 / 0.85); color: var(--text); }
