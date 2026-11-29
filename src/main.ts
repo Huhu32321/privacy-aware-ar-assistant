@@ -311,7 +311,7 @@ if (SR) {
 // ---------- start ----------
 (async () => {
   try {
-    detectors = await Detectors.create(status);
+    detectors = await Detectors.create(status, undefined, params.get("face") === "short" ? "short" : "full");
   } catch (e) {
     status(`Could not load on-device models: ${(e as Error).message}`);
     return;

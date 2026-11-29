@@ -5,7 +5,12 @@
 import { FaceDetector, FilesetResolver, ObjectDetector } from "@mediapipe/tasks-vision";
 
 const MODELS = "https://storage.googleapis.com/mediapipe-models";
-const FACE_MODEL = `${MODELS}/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite`;
+/** short: selfie distance (< ~2 m). full: faces further away (~5 m), meant for a headset / back-camera view. */
+export type FaceModel = "short" | "full";
+const FACE_MODELS: Record<FaceModel, string> = {
+  short: `${MODELS}/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite`,
+  full: `${MODELS}/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite`,
+};
 const OBJECT_MODEL = `${MODELS}/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite`;
 
 /** COCO labels treated as "screen-like" surfaces that can show private content. */
@@ -33,17 +38,18 @@ export class Detectors {
     private face: FaceDetector,
     private object: ObjectDetector,
     public readonly delegate: "GPU" | "CPU",
+    public readonly faceModel: FaceModel,
   ) {}
 
   /** wasmBase: where public/wasm is served; defaults to "wasm" next to the current page. */
-  static async create(onStatus?: (s: string) => void, wasmBase = new URL("wasm", document.baseURI).href): Promise<Detectors> {
+  static async create(onStatus?: (s: string) => void, wasmBase = new URL("wasm", document.baseURI).href, faceModel: FaceModel = "full"): Promise<Detectors> {
     onStatus?.("Loading on-device vision runtime…");
     const fileset = await FilesetResolver.forVisionTasks(wasmBase);
     for (const delegate of ["GPU", "CPU"] as const) {
       try {
         onStatus?.(`Loading face + object models (${delegate})…`);
         const face = await FaceDetector.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: FACE_MODEL, delegate },
+          baseOptions: { modelAssetPath: FACE_MODELS[faceModel], delegate },
           runningMode: "VIDEO",
           minDetectionConfidence: 0.5,
         });
@@ -53,7 +59,7 @@ export class Detectors {
           scoreThreshold: 0.35,
           maxResults: 10,
         });
-        return new Detectors(face, object, delegate);
+        return new Detectors(face, object, delegate, faceModel);
       } catch (e) {
         if (delegate === "CPU") throw e;
         console.warn("GPU delegate failed, falling back to CPU", e);

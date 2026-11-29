@@ -13,3 +13,5 @@ eval/**/out/
 eval/images/off/
 # real-run recordings hold the model's descriptions of people in the photos; keep local
 eval/recordings/
+eval/coco/
+eval/dev/

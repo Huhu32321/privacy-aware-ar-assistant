@@ -1,0 +1,434 @@
+{
+  "coco-147415.jpg": {
+    "size": [
+      640,
+      480
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 0,
+      "screen": 1
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 1
+      },
+      "coverage": 0.2727
+    }
+  },
+  "coco-177015.jpg": {
+    "size": [
+      640,
+      480
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 2
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.1268
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 2
+      },
+      "coverage": 0.6106
+    }
+  },
+  "coco-25394.jpg": {
+    "size": [
+      480,
+      640
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.0574
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.0574
+    }
+  },
+  "coco-297084.jpg": {
+    "size": [
+      612,
+      612
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.2054
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.2054
+    }
+  },
+  "coco-345356.jpg": {
+    "size": [
+      640,
+      480
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 2,
+      "screen": 1
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 2,
+        "screen": 0
+      },
+      "coverage": 0.1532
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 2,
+        "screen": 1
+      },
+      "coverage": 0.1647
+    }
+  },
+  "coco-346968.jpg": {
+    "size": [
+      640,
+      426
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.2776
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.2776
+    }
+  },
+  "coco-356424.jpg": {
+    "size": [
+      480,
+      640
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.1802
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.1802
+    }
+  },
+  "coco-402720.jpg": {
+    "size": [
+      612,
+      612
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 3,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 3,
+        "screen": 0
+      },
+      "coverage": 0.1261
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 3,
+        "screen": 0
+      },
+      "coverage": 0.1261
+    }
+  },
+  "coco-491366.jpg": {
+    "size": [
+      500,
+      375
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 3
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.0161
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 3
+      },
+      "coverage": 0.1084
+    }
+  },
+  "coco-50811.jpg": {
+    "size": [
+      640,
+      605
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 0
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.1251
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.1251
+    }
+  },
+  "coco-537991.jpg": {
+    "size": [
+      640,
+      480
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 3
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.0731
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 3
+      },
+      "coverage": 0.1991
+    }
+  },
+  "coco-9483.jpg": {
+    "size": [
+      640,
+      480
+    ],
+    "faceModel": "full",
+    "detected": {
+      "self_face": 0,
+      "bystander_face": 1,
+      "screen": 2
+    },
+    "off": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 0,
+        "screen": 0
+      },
+      "coverage": 0
+    },
+    "bystanders": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 0
+      },
+      "coverage": 0.016
+    },
+    "strict": {
+      "hidden": {
+        "self_face": 0,
+        "bystander_face": 1,
+        "screen": 2
+      },
+      "coverage": 0.118
+    }
+  }
+}

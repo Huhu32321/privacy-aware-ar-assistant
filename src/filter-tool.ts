@@ -1,10 +1,12 @@
 /** Batch version of the app's privacy filter, for the eval (see tools/filter.html). Dev server only. */
-import { Detectors } from "./detect.ts";
+import { Detectors, type FaceModel } from "./detect.ts";
 import { POLICY_LABEL, PRESETS, classify, countByCategory, selectRedactions, type PolicyName } from "./policy.ts";
 import { renderRedacted, toJpeg } from "./redact.ts";
 
 const MAX_SIDE = 640; // same processing resolution as the app default
-const set = new URLSearchParams(location.search).get("set") ?? "";
+const params = new URLSearchParams(location.search);
+const set = params.get("set") ?? "";
+const faceModel = (params.get("face") ?? "full") as FaceModel;
 const q = (o: Record<string, string>) => new URLSearchParams({ set, ...o }).toString();
 const log = document.getElementById("log")!;
 const grid = document.getElementById("grid")!;
@@ -23,8 +25,8 @@ async function loadImage(name: string): Promise<HTMLImageElement> {
     log.textContent = `No images in eval/${set ? set + "/" : ""}images-raw.`;
     return;
   }
-  const det = await Detectors.create((s) => (log.textContent = s), new URL("/wasm", location.origin).href);
-  log.textContent = `${names.length} image(s), detector on ${det.delegate}`;
+  const det = await Detectors.create((s) => (log.textContent = s), new URL("/wasm", location.origin).href, faceModel);
+  log.textContent = `${names.length} image(s), detector on ${det.delegate}, face model ${det.faceModel}`;
 
   const manifest: Record<string, unknown> = {};
   const work = document.createElement("canvas");
@@ -38,7 +40,7 @@ async function loadImage(name: string): Promise<HTMLImageElement> {
     work.getContext("2d")!.drawImage(img, 0, 0, work.width, work.height);
 
     const regions = classify(det.detect(work), "environment", null);
-    const entry: Record<string, unknown> = { size: [work.width, work.height], detected: countByCategory(regions) };
+    const entry: Record<string, unknown> = { size: [work.width, work.height], faceModel, detected: countByCategory(regions) };
     for (const policy of Object.keys(PRESETS) as PolicyName[]) {
       const red = selectRedactions(regions, PRESETS[policy]);
       const coverage = renderRedacted(work, out, red);

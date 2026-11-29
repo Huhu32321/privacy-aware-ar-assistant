@@ -2,13 +2,14 @@
 import type { Box } from "./detect.ts";
 import type { Category, Region } from "./policy.ts";
 
-const PAD: Record<Category, number> = { self_face: 0.25, bystander_face: 0.25, screen: 0.04 };
+// BlazeFace boxes run roughly eyebrows-to-mouth, so faces need a wide margin (chin, forehead, cheeks).
+const PAD: Record<Category, number> = { self_face: 0.4, bystander_face: 0.4, screen: 0.04 };
 
 export function padBox(b: Box, pad: number, W: number, H: number): Box {
   const x = Math.max(0, b.x - b.w * pad);
-  const y = Math.max(0, b.y - b.h * pad * 1.3); // extra room above for hair
+  const y = Math.max(0, b.y - b.h * pad * 1.4); // extra room above for forehead
   const x2 = Math.min(W, b.x + b.w * (1 + pad));
-  const y2 = Math.min(H, b.y + b.h * (1 + pad));
+  const y2 = Math.min(H, b.y + b.h * (1 + pad * 1.1)); // and below for the chin
   return { x, y, w: x2 - x, h: y2 - y };
 }
 
