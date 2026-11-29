@@ -116,6 +116,8 @@ async function openaiCompatible(req: Req, cfg: ProviderConfig, baseUrl: string, 
   const temperature = req.temperature ?? 0;
   let system = req.system ?? "";
   const body: Record<string, unknown> = { model: req.model, temperature };
+  // Qwen 3.x models think by default: slow, and the reasoning ignores temperature. Off keeps runs fast and repeatable.
+  if (req.provider === "qwen") body.enable_thinking = false;
 
   if (req.jsonSchema) {
     if (jsonMode === "native") {
@@ -145,7 +147,7 @@ async function openaiCompatible(req: Req, cfg: ProviderConfig, baseUrl: string, 
   body.messages = messages;
   if (req.maxTokens) body[jsonMode === "native" ? "max_completion_tokens" : "max_tokens"] = req.maxTokens;
 
-  const { json, dropped } = await postWithFallback(req.provider, `${baseUrl}/chat/completions`, { authorization: `Bearer ${cfg.apiKey}` }, body, ["temperature", "response_format"]);
+  const { json, dropped } = await postWithFallback(req.provider, `${baseUrl}/chat/completions`, { authorization: `Bearer ${cfg.apiKey}` }, body, ["temperature", "response_format", "enable_thinking"]);
   const choice = json?.choices?.[0];
   if (choice?.message?.refusal) throw new LLMError("refusal", String(choice.message.refusal));
   if (choice?.finish_reason === "length") throw new LLMError("truncated", `${req.provider} reply hit the token limit; raise maxTokens`);
