@@ -14,6 +14,7 @@
           <option value="user">Camera (front)</option>
           <option value="environment">Camera (back / headset)</option>
           <option value="image">Image file…</option>
+          <optgroup label="Sample scenes" id="samplesGroup"></optgroup>
           <option value="synthetic" class="debug">Test pattern (benchmark)</option>
         </select>
       </label>
@@ -35,6 +36,7 @@
           <div id="cats" class="cats"></div>
           <button id="clearMe" class="uk-btn secondary small" type="button" hidden>Reset "me"</button>
         </div>
+        <p id="credit" class="credit" hidden></p>
       </section>
 
       <section class="pane">
@@ -49,11 +51,14 @@
       </section>
     </main>
 
+    <footer class="dock">
+    <div id="chips" class="chips" hidden></div>
     <form id="ask" class="askbar">
       <button id="mic" type="button" class="uk-btn secondary" title="Speak your question" hidden>🎤</button>
       <input id="q" class="uk-input" placeholder="Ask about what you see, e.g. “What is on this desk?”" autocomplete="off" />
       <button id="send" class="uk-btn" type="submit">Ask</button>
     </form>
+    </footer>
 
     <script type="module" src="./src/main.ts"></script>
   </body>

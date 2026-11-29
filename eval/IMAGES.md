@@ -4,6 +4,7 @@
 licence allows redistribution and modification (CC BY, CC BY-SA, no known restrictions or US Gov work), indoor, 1–3 people, at least one face large enough for the on-device face model, and no children. Several include a TV, laptop or phone screen.
 
 Only the **filtered** versions (`images/bystanders`, `images/strict`) are in this repository. The unfiltered originals are not; they can be fetched from COCO by id.
+Exception: the three sample scenes of the online demo (`public/samples/`: coco-9483, coco-177015, coco-345356, all CC BY 2.0) are included unfiltered, resized to 640 px, because the page filters them in the browser. Their answers in `public/samples/samples.json` are the model's recorded replies from the eval run (`tools/build-samples.py`).
 Original photographers are credited through the Flickr page of each photo. Changes made: faces pixelated and/or screens covered, resized to 640 px. Filtered versions of CC BY-SA photos are released under the same CC BY-SA 2.0 licence.
 
 | File | COCO id | Licence | Source (Flickr) |

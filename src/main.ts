@@ -38,6 +38,15 @@ let source: HTMLVideoElement | HTMLImageElement | "synthetic" | null = null;
 let stream: MediaStream | null = null;
 const adapter = new BystanderAdapter();
 
+// ---------- sample scenes (the online version replays recorded answers for these) ----------
+interface Sample {
+  id: string; title: string; file: string; questions: string[];
+  answers: Record<string, string>; // "<hidden categories, sorted, comma-joined>|<question>" -> recorded model answer
+  model: string; licence: string; licenceUrl: string; source: string;
+}
+let samples: Sample[] = [];
+let sample: Sample | null = null;
+
 const work = document.createElement("canvas"); // clean frame at processing resolution
 const view = $<HTMLCanvasElement>("view");
 const out = $<HTMLCanvasElement>("out");
@@ -119,8 +128,58 @@ function stopCamera() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
 }
+function useSample(i: number) {
+  stopCamera();
+  sample = samples[i] ?? null;
+  if (!sample) return;
+  facing = "environment"; // a third-person scene: everyone in it is a bystander
+  markedMe = null;
+  const img = new Image();
+  img.onload = () => {
+    source = img;
+    status("");
+  };
+  img.src = sample.file;
+  $<HTMLSelectElement>("source").value = `sample:${i}`;
+  const cr = $("credit");
+  cr.hidden = false;
+  cr.innerHTML = "";
+  const a = (href: string, text: string) => Object.assign(document.createElement("a"), { href, textContent: text, target: "_blank", rel: "noopener" });
+  cr.append("Photo: COCO val2017 / ", a(sample.source, "Flickr"), ", ", a(sample.licenceUrl, sample.licence), ". Shown resized; the right pane is what would be sent.");
+  renderChips();
+  updateFacingNote();
+}
+function renderChips() {
+  const box = $("chips");
+  box.innerHTML = "";
+  box.hidden = !sample;
+  if (!sample) return;
+  for (const q of sample.questions) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = q;
+    b.onclick = () => {
+      $<HTMLInputElement>("q").value = q;
+      ask(q);
+    };
+    box.append(b);
+  }
+  if (mode === "replay") {
+    const h = document.createElement("span");
+    h.className = "hint";
+    h.textContent = "Recorded answers · switch the policy and ask again";
+    box.append(h);
+  }
+}
+function leaveSample() {
+  sample = null;
+  $("credit").hidden = true;
+  renderChips();
+}
+
 function useImage(file: File) {
   stopCamera();
+  leaveSample();
   facing = "environment"; // a photo of a scene: everyone in it is a bystander
   markedMe = null;
   const img = new Image();
@@ -133,12 +192,17 @@ function useImage(file: File) {
 
 $<HTMLSelectElement>("source").onchange = (e) => {
   const v = (e.target as HTMLSelectElement).value;
+  if (v.startsWith("sample:")) return useSample(Number(v.slice(7)));
   if (v === "image") $<HTMLInputElement>("file").click();
   else if (v === "synthetic") {
     stopCamera();
+    leaveSample();
     source = "synthetic";
     status("");
-  } else useCamera(v as Facing);
+  } else {
+    leaveSample();
+    useCamera(v as Facing);
+  }
   updateFacingNote();
 };
 $<HTMLInputElement>("file").onchange = (e) => {
@@ -258,8 +322,11 @@ function tick() {
 const logEl = $("log");
 let logN = 0;
 
+let busy = false;
 async function ask(question: string) {
-  if (!source) return;
+  if (!source || busy) return;
+  busy = true;
+  document.querySelectorAll<HTMLButtonElement>("#chips button").forEach((b) => (b.disabled = true));
   const image = toJpeg(out);
   const sentCounts = countByCategory(redactions);
   const ans = $("answer");
@@ -269,11 +336,13 @@ async function ask(question: string) {
   ans.querySelector(".q")!.textContent = question;
   $<HTMLButtonElement>("send").disabled = true;
 
-  const r = await chat(transport, { system: SYSTEM, messages: [{ role: "user", content: question }], images: [image] });
+  const r = mode === "replay" ? await replayAnswer(question) : await chat(transport, { system: SYSTEM, messages: [{ role: "user", content: question }], images: [image] });
 
   ans.classList.toggle("error", !!r.error);
   ans.querySelector(".a")!.textContent = r.error ? `⚠ ${r.error.message}` : r.text;
   $<HTMLButtonElement>("send").disabled = false;
+  document.querySelectorAll<HTMLButtonElement>("#chips button").forEach((b) => (b.disabled = false));
+  busy = false;
 
   const li = document.createElement("li");
   const hidden = CATEGORIES.filter((k) => sentCounts[k]).map((k) => `${sentCounts[k]} ${CATEGORY_LABEL[k].toLowerCase()}`);
@@ -282,6 +351,27 @@ async function ask(question: string) {
     `(${(coverage * 100).toFixed(1)}% of frame) · ${r.error ? r.error.code : `${r.model}, ${r.latencyMs} ms`}`;
   logEl.prepend(li);
   $("logCount").textContent = String(++logN);
+}
+
+/**
+ * Replay (GitHub Pages): no model is called. A camera frame never repeats byte for byte, so answers
+ * are looked up by sample scene + which categories are hidden in this frame + question. They are the
+ * model's real replies to the same filtered images, recorded during the eval (tools/build-samples.py).
+ */
+async function replayAnswer(question: string): Promise<{ text: string; error?: { code: string; message: string }; model: string; latencyMs: number }> {
+  const miss = (message: string) => ({ text: "", error: { code: "replay_miss", message }, model: "replay", latencyMs: 0 });
+  if (!sample) return miss("This online copy has no live model. Pick a sample scene, or run it locally to use the camera (see README).");
+  const hidden = CATEGORIES.filter((k) => redactions.some((r) => r.category === k)).sort().join(",");
+  const text = sample.answers[`${hidden}|${question}`];
+  if (text === undefined) {
+    return miss(
+      sample.questions.includes(question)
+        ? "No recording for this combination of hidden regions. Use one of the three policy presets."
+        : "This online copy only has recorded answers for the suggested questions. Run it locally to ask anything.",
+    );
+  }
+  await new Promise((ok) => setTimeout(ok, 600));
+  return { text, model: `${sample.model} (recorded)`, latencyMs: 0 };
 }
 
 $<HTMLFormElement>("ask").onsubmit = (e) => {
@@ -316,8 +406,18 @@ if (SR) {
     status(`Could not load on-device models: ${(e as Error).message}`);
     return;
   }
+  try {
+    samples = await fetch("samples/samples.json").then((r) => r.json());
+  } catch {
+    samples = [];
+  }
+  const group = $("samplesGroup");
+  samples.forEach((sm, i) => group.append(new Option(sm.title, `sample:${i}`)));
+
   const s = params.get("source");
-  if (s === "synthetic") {
+  if (s?.startsWith("sample") || (mode === "replay" && s !== "synthetic" && s !== "camera" && samples.length)) {
+    useSample(Number(s?.split(":")[1] ?? 0) || 0);
+  } else if (s === "synthetic") {
     source = "synthetic";
     $<HTMLSelectElement>("source").value = "synthetic";
     status("");

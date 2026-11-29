@@ -36,9 +36,21 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .log { font-size: 0.8rem; }
 .log ol { margin: 0.4rem 0 0; padding-left: 1.3rem; max-height: 180px; overflow: auto; }
 .log li { margin-bottom: 0.25rem; }
-.stats { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.stats { margin: 0; font-size: 0.75rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
 
-.askbar { position: sticky; bottom: 0; display: flex; gap: 0.5rem; padding: 0.75rem 16px; background: var(--surface); border-top: 1px solid var(--border); }
+.credit { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.credit a { color: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 16px 0; }
+.chips button { border: 1px solid var(--border); background: var(--bg); color: inherit; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.85rem; cursor: pointer; max-width: 100%; text-align: left; }
+.chips button:hover:not(:disabled) { border-color: var(--accent); }
+.chips button:disabled { opacity: 0.5; cursor: default; }
+.chips .hint { font-size: 0.75rem; color: var(--muted); align-self: center; }
+.dock { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); }
+.askbar { display: flex; gap: 0.5rem; padding: 0.75rem 16px; }
 .askbar .uk-input { flex: 1; }
 
 html.demo .bar { font-size: 0.9rem; }
+
+/* the ask dock sits at the bottom, so the core mode badge goes top-right, under the header */
+.uk-mode { bottom: auto; top: 64px; }
+@media (max-width: 860px) { .uk-mode { position: static; align-items: flex-start; padding: 0.5rem 16px 0; } }

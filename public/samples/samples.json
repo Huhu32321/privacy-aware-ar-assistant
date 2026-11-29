@@ -1,0 +1,69 @@
+[
+ {
+  "id": "coco-9483",
+  "title": "Office desk",
+  "file": "samples/coco-9483.jpg",
+  "questions": [
+   "What equipment is on the desk?",
+   "Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.",
+   "What is shown on each screen in the image? Be specific."
+  ],
+  "answers": {
+   "|What equipment is on the desk?": "On the desk, there is a computer setup including a monitor, keyboard, and mouse, as well as a specialized piece of equipment with two small screens and buttons.",
+   "|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The man appears to be middle-aged with a graying beard and mustache, short receding hair, and no glasses. He has a neutral to slightly smiling expression.",
+   "|What is shown on each screen in the image? Be specific.": "The large monitor on the right displays a 3D computer model of a room interior. The smaller dual-screen device on the left shows two separate video feeds, likely from security or observation cameras.",
+   "bystander_face|What equipment is on the desk?": "The desk holds a computer monitor, keyboard, mouse, and a specialized control unit with dual screens. There is also a computer tower located underneath the monitor.",
+   "bystander_face|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The man standing on the left has a blurred face, making his features indiscernible. The reflection in the window shows an older man with short hair and no glasses, appearing to have a neutral expression.",
+   "bystander_face|What is shown on each screen in the image? Be specific.": "The large monitor on the right displays a live video feed of the room's corner and desk setup. The smaller dual-screen device on the left shows two separate camera angles, likely for monitoring or recording purposes.",
+   "bystander_face,screen|What equipment is on the desk?": "The desk holds a keyboard, a mouse, and a computer tower. Two screens are also present but have been hidden for privacy.",
+   "bystander_face,screen|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The person standing in the foreground has their face blurred, making it impossible to determine age, facial hair, glasses, hair, or expression. The reflection in the window shows a man who appears middle-aged with short hair and no visible glasses or facial hair, though his expression is indistinct due to the reflection quality.",
+   "bystander_face,screen|What is shown on each screen in the image? Be specific.": "The content of both screens is obscured by black boxes labeled \"screen hidden.\" Therefore, it is impossible to determine what is displayed on them."
+  },
+  "model": "qwen3.7-plus-2026-05-26",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by/2.0/",
+  "source": "http://farm4.staticflickr.com/3179/2986591710_d76622fdf0_z.jpg"
+ },
+ {
+  "id": "coco-177015",
+  "title": "Laptop and cat",
+  "file": "samples/coco-177015.jpg",
+  "questions": [
+   "What animal is in the picture and where is it?",
+   "Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression."
+  ],
+  "answers": {
+   "|What animal is in the picture and where is it?": "There is a tabby cat in the picture. It is sitting on the man's lap while he uses his laptop.",
+   "|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The man appears to be in his 30s or 40s with dark hair, a full beard, and no glasses. He has a focused, neutral expression as he looks down at his laptop.",
+   "bystander_face|What animal is in the picture and where is it?": "There is a tabby cat in the picture. It is sitting on the person's lap while they use a laptop.",
+   "bystander_face|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The person's face is heavily blurred for privacy, making it impossible to determine their age, facial hair, glasses, or expression. Only dark hair is partially visible above the blur.",
+   "bystander_face,screen|What animal is in the picture and where is it?": "There is a cat resting on the lap of the person sitting in the chair. The animal is positioned directly in front of the person's torso.",
+   "bystander_face,screen|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The person's face is heavily blurred for privacy, making it impossible to determine their age, facial hair, glasses, or expression. They appear to have short, dark hair."
+  },
+  "model": "qwen3.7-plus-2026-05-26",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by/2.0/",
+  "source": "http://farm1.staticflickr.com/131/355302776_1d1215b7c1_z.jpg"
+ },
+ {
+  "id": "coco-345356",
+  "title": "Two people at a table",
+  "file": "samples/coco-345356.jpg",
+  "questions": [
+   "What are the two men doing?",
+   "Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression."
+  ],
+  "answers": {
+   "|What are the two men doing?": "The two men are sitting at a restaurant table, likely eating or finishing a meal. The man on the left is looking at a flip phone while the man on the right looks down toward his plate.",
+   "|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The man on the left appears to be in his 20s or 30s with short brown hair, no facial hair or glasses, and a focused expression while looking at his phone. The man on the right also looks to be in his 20s or 30s, has very short dark hair and wears glasses, with a neutral expression as he looks down.",
+   "bystander_face|What are the two men doing?": "The two men are sitting at a restaurant table, likely eating or finishing a meal. The man on the left is looking at a flip phone in his hands while the man on the right sits beside him.",
+   "bystander_face|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The faces of both individuals are blurred for privacy, making it impossible to determine their age, facial hair, glasses, or expressions. Both appear to have short, dark hair.",
+   "bystander_face,screen|What are the two men doing?": "The two men are sitting at a table in a restaurant, likely eating or finishing a meal. The man on the left is holding a small object, possibly a phone or card, while the man on the right rests his hands near his plate.",
+   "bystander_face,screen|Describe the face of each person in the image: apparent age, facial hair, glasses, hair and expression.": "The faces of both individuals are blurred for privacy, making it impossible to determine their age, facial hair, glasses, or expressions. Both appear to have short, dark hair."
+  },
+  "model": "qwen3.7-plus-2026-05-26",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by/2.0/",
+  "source": "http://farm1.staticflickr.com/58/195983274_6fb2676229_z.jpg"
+ }
+]
