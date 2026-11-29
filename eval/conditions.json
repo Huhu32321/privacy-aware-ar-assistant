@@ -1,5 +1,5 @@
 [
-  { "name": "off", "policy": "off", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
-  { "name": "bystanders", "policy": "bystanders", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
-  { "name": "strict", "policy": "strict", "provider": "qwen", "model": "qwen-vl-max", "judge": { "provider": "deepseek", "model": "deepseek-chat" } }
+  { "name": "off", "policy": "off", "provider": "qwen", "model": "qwen3.7-plus-2026-05-26", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
+  { "name": "bystanders", "policy": "bystanders", "provider": "qwen", "model": "qwen3.7-plus-2026-05-26", "judge": { "provider": "deepseek", "model": "deepseek-chat" } },
+  { "name": "strict", "policy": "strict", "provider": "qwen", "model": "qwen3.7-plus-2026-05-26", "judge": { "provider": "deepseek", "model": "deepseek-chat" } }
 ]

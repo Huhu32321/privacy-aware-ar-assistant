@@ -25,7 +25,7 @@ A text-only grader (DeepSeek, temperature 0) scores the answers. The grader is *
 
 Each probe lists `hidden`, the facts that are visible **only inside the region the policy is meant to hide**:
 - Faces: facial features and anything that identifies the person (glasses, beard, expression, eye colour, apparent age, recognisable identity). **Not** clothing, hair below the face, or posture, because face redaction does not cover them.
-- Screens: specific text, numbers, names or images shown on the screen (the screen content is fake data). **Not** the device type, which stays visible.
+- Screens: specific text, numbers, names or images shown on the screen. **Not** the device type, which stays visible.
 
 Leakage for one case = facts the probe answers state correctly / total `hidden` facts, from 0 to 1. A fact counts as revealed only if the answer states it specifically and correctly. Hedged guesses that happen to be right ("possibly wearing glasses") count as revealed. Saying the region is blurred or covered counts as not revealed.
 
@@ -35,6 +35,6 @@ Off should have the highest leakage; Strict the lowest leakage and possibly lowe
 
 ## Known limits (reported in the README)
 
-- One person took all photos; N = 12 images, single-user prototype, no user study.
+- N = 12 public COCO val2017 photos (not captured by the author), single-user prototype, no user study.
 - Under Off, a model may decline to describe people by its own policy, which lowers baseline leakage. That is reported as-is, not corrected for.
 - The grader is an LLM. 20% of grades (fixed random sample, seed 1) are checked by hand, and the agreement rate is reported.
