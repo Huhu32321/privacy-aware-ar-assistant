@@ -30,7 +30,13 @@ Mean over 3 runs (range = min–max run). Vision model `qwen3.7-plus-2026-05-26`
 - **Reflections.** In one photo the model describes the person's reflection in a window, which no detector covers.
 - **Case design.** Two cases list hair as a hidden fact, but face blur does not cover hair, which contradicts the rubric's own rule. The cases are preregistered, so they stay as they are; a v2 would drop those facts.
 
-Grader check: 20% of the grades (fixed sample, seed 1) are checked by hand with [`tools/handcheck.py`](tools/handcheck.py). *Agreement: pending.*
+**Grader check.** 20% of the graded answers (22 of 107, fixed sample, seed 1) were graded again by hand with [`tools/handcheck.py`](tools/handcheck.py), which hides the LLM grade until the row is graded.
+
+- Utility grade: hand and LLM agree on 20 / 22 (91%).
+- Hidden facts revealed: the exact count agrees on 12 / 22 (55%). Every disagreement is by one fact (22 / 22 within ±1). "Something revealed vs nothing" agrees on 16 / 22 (73%).
+- The differences go both ways: the hand count is higher in 6 rows and lower in 4. Summed per policy, the ordering is the same: Off 21 (hand) vs 19 (LLM), Protect bystanders 3 vs 2, Strict 2 vs 3.
+
+So the leakage numbers carry about one fact of grading noise per answer. That is much smaller than the gap between Off and the two filtering policies.
 
 Limits: 12 public photos not taken in a headset, single-user prototype, no user study, one vision model, LLM grader.
 
