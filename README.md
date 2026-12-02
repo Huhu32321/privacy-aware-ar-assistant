@@ -4,7 +4,7 @@ An always-on AR assistant that rewrites each camera frame **on the device** (bys
 
 **[Open the online demo](https://huhu32321.github.io/privacy-aware-ar-assistant/)** (replay mode: three sample scenes with recorded model answers, no API key needed). Detection runs live in your browser, so the boxes and redactions are computed on your machine.
 
-<!-- GIF goes here (≤ 8 MB), recorded with ?demo=1 -->
+![Replay: the on-device filter blurs the bystander's face and covers the screens before the model is asked](docs/demo.gif)
 
 ## Why
 
