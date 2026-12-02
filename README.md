@@ -8,7 +8,7 @@ An always-on AR assistant that rewrites each camera frame **on the device** (bys
 
 ## Why
 
-Head-worn assistants that send what the camera sees to a cloud model also send the people and screens around the wearer. Recent work maps out privacy-driven adaptations for AR interfaces (Rajaram et al., CHI 2025) and how to balance conflicting privacy needs in multi-user AR (Rajaram, Chen & Nebeling, UIST 2025). This prototype asks a narrower, measurable question for a single wearer: **if the frame is filtered on-device before upload, how much does the model still leak, and how much less useful do its answers get?**
+Head-worn assistants that send what the camera sees to a cloud model also send the people and screens around the wearer. Bystander privacy has been a concern since the first camera glasses (Denning et al., 2014; Roesner et al., 2014), and recent work proposes interfaces that adapt to privacy needs (e.g. Rajaram et al., 2025). This prototype asks a narrower, measurable question for a single wearer: **if the frame is filtered on-device before upload, how much does the model still leak, and how much less useful do its answers get?**
 
 ## Result
 
@@ -105,6 +105,7 @@ Weights and thresholds are hand-set defaults, not fitted or evaluated with users
 
 - Photos: [COCO 2017](https://cocodataset.org) val set (Lin et al., 2014), Flickr photographers credited in [`eval/IMAGES.md`](eval/IMAGES.md); CC BY / CC BY-SA 2.0. Filtered versions of CC BY-SA photos are shared under the same licence.
 - [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe) face and object detectors (Apache 2.0).
+- Denning, Dehlawi, Kohno. *In Situ with Bystanders of Augmented Reality Glasses: Perspectives on Recording and Privacy-Mediating Technologies.* CHI 2014.
+- Roesner, Kohno, Molnar. *Security and Privacy for Augmented Reality Systems.* Communications of the ACM 57(4), 2014.
 - Rajaram, Peralta, Johnson, Nebeling. *Exploring the Design Space of Privacy-Driven Adaptation Techniques for Future Augmented Reality Interfaces.* CHI 2025.
 - Lindlbauer, Feit, Hilliges. *Context-Aware Online Adaptation of Mixed Reality Interfaces.* UIST 2019.
-- Rajaram, Chen, Nebeling. *Privacy Equilibrium: Balancing Privacy Needs in Dynamic Multi-User Augmented Reality Scenarios.* UIST 2025.
