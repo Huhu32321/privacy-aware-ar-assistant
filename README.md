@@ -4,6 +4,8 @@ An always-on AR assistant that rewrites each camera frame **on the device** (bys
 
 **[Open the online demo](https://huhu32321.github.io/privacy-aware-ar-assistant/)** (replay mode: three sample scenes with recorded model answers, no API key needed). Detection runs live in your browser, so the boxes and redactions are computed on your machine.
 
+**[Watch the 1.5-minute video](https://youtu.be/Qc3HtKaivi8)** (narrated walkthrough of the demo and the main result).
+
 ![Replay: the on-device filter blurs the bystander's face and covers the screens before the model is asked](docs/demo.gif)
 
 ## Why
@@ -90,3 +92,7 @@ Detection runs at 42–51 fps (face + object every frame, GPU, 640×360) on the 
 - Denning, Dehlawi, Kohno. *In Situ with Bystanders of Augmented Reality Glasses: Perspectives on Recording and Privacy-Mediating Technologies.* CHI 2014.
 - Roesner, Kohno, Molnar. *Security and Privacy for Augmented Reality Systems.* Communications of the ACM 57(4), 2014.
 - Rajaram, Peralta, Johnson, Nebeling. *Exploring the Design Space of Privacy-Driven Adaptation Techniques for Future Augmented Reality Interfaces.* CHI 2025.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
